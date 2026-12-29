@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LipatRapi — Laundry Kiloan & Dry Cleaning Tangerang Selatan</title>
+  <meta name="description" content="Layanan laundry kiloan, setrika uap, dan dry cleaning dengan antar-jemput di Bintaro, Pamulang, Ciputat, dan BSD/Serpong. 1 mesin untuk 1 pelanggan." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Heading) & Inter (Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: {
+              bg: '#F5F9FC',
+              surface: '#E3EFF6',
+              border: '#D1E2EA',
+              ink: '#2F5368',
+              muted: '#587080',
+              sage: '#426C85',
+              'sage-hover': '#34576C',
+              terracotta: '#83AFC7',
+            },
+          },
+          fontFamily: {
+            serif: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          borderRadius: {
+            sm: '4px',
+            md: '6px',
+            lg: '8px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Baseline & Smooth Interactions */
+  </style>
+</head>
+<body class="bg-linen-bg text-linen-ink selection:bg-linen-sage/15 selection:text-linen-ink">
+
+  <!-- ==================== 1. NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-linen-bg/95 border-b border-linen-border">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo Text -->
+      <a href="#" class="font-serif text-2xl font-medium tracking-tight text-linen-ink flex items-center gap-2">
+        LipatRapi
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-linen-muted" aria-label="Navigasi utama">
+        <a href="#layanan" class="hover:text-linen-ink transition-colors">Layanan</a>
+        <a href="#antar-jemput" class="hover:text-linen-ink transition-colors">Antar-Jemput</a>
+        <a href="#standar" class="hover:text-linen-ink transition-colors">Standar Cuci</a>
+        <a href="#alur" class="hover:text-linen-ink transition-colors">Alur</a>
+        <a href="#faq" class="hover:text-linen-ink transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#estimasi" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-linen-sage text-white rounded-md hover:bg-linen-sage-hover transition-colors">
+          Jadwalkan Jemput
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 border border-linen-border rounded-md text-linen-ink hover:bg-linen-surface transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Buka menu navigasi"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-linen-border bg-linen-bg">
+      <nav class="max-w-6xl mx-auto px-5 py-4 flex flex-col gap-3 text-sm text-linen-muted" aria-label="Navigasi mobile">
+        <a href="#layanan" class="py-1.5 hover:text-linen-ink mobile-nav-link">Layanan &amp; Tarif</a>
+        <a href="#antar-jemput" class="py-1.5 hover:text-linen-ink mobile-nav-link">Antar-Jemput &amp; Area</a>
+        <a href="#standar" class="py-1.5 hover:text-linen-ink mobile-nav-link">Standar Cuci</a>
+        <a href="#alur" class="py-1.5 hover:text-linen-ink mobile-nav-link">Alur Pesanan</a>
+        <a href="#faq" class="py-1.5 hover:text-linen-ink mobile-nav-link">FAQ</a>
+        <a href="#estimasi" class="mt-2 inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium bg-linen-sage text-white rounded-md hover:bg-linen-sage-hover transition-colors mobile-nav-link">
+          Jadwalkan Jemput
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="border-b border-linen-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <p class="text-xs sm:text-sm tracking-wide text-linen-terracotta font-medium">
+              Tangerang Selatan · Bintaro, Pamulang, Ciputat, BSD/Serpong
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-linen-ink font-normal">
+              Pakaian bersih, wangi lembut, dan siap masuk lemari.
+            </h1>
+            <p class="text-base sm:text-lg text-linen-muted leading-relaxed max-w-xl">
+              Layanan laundry kiloan, setrika uap, dan dry cleaning dengan kurir antar-jemput terjadwal. Setiap cucian diproses terpisah dalam satu mesin agar tetap terjaga.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3.5">
+              <a href="#estimasi" class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium bg-linen-sage text-white rounded-md hover:bg-linen-sage-hover transition-colors">
+                Pesan Antar-Jemput
+              </a>
+              <a href="#layanan" class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium border border-linen-border text-linen-ink bg-linen-bg rounded-md hover:bg-linen-surface transition-colors">
+                Lihat Tarif
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Factual Operational Ledger -->
+          <div class="lg:col-span-5">
+            <div class="bg-linen-surface border border-linen-border rounded-lg p-6 sm:p-7">
+              <h2 class="font-serif text-lg text-linen-ink pb-3.5 border-b border-linen-border">
+                Ringkasan Operasional
+              </h2>
+              <dl class="divide-y divide-linen-border text-sm">
+                <div class="py-3.5 flex items-baseline justify-between gap-4">
+                  <dt class="text-linen-muted">Jam buka outlet</dt>
+                  <dd class="font-medium text-linen-ink text-right">Setiap hari, 07.00–21.00</dd>
+                </div>
+                <div class="py-3.5 flex items-baseline justify-between gap-4">
+                  <dt class="text-linen-muted">Estimasi reguler</dt>
+                  <dd class="font-medium text-linen-ink text-right">48 jam kerja</dd>
+                </div>
+                <div class="py-3.5 flex items-baseline justify-between gap-4">
+                  <dt class="text-linen-muted">Estimasi kilat</dt>
+                  <dd class="font-medium text-linen-terracotta text-right">12 jam selesai</dd>
+                </div>
+                <div class="py-3.5 flex items-baseline justify-between gap-4">
+                  <dt class="text-linen-muted">Minimal kiloan</dt>
+                  <dd class="font-medium text-linen-ink text-right">3 kg per nota</dd>
+                </div>
+                <div class="pt-3.5 flex items-baseline justify-between gap-4">
+                  <dt class="text-linen-muted">Gratis antar-jemput</dt>
+                  <dd class="font-medium text-linen-sage text-right">Minimal 5 kg (area Tangsel)</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DAFTAR LAYANAN & TARIF ==================== -->
+    <section id="layanan" class="border-b border-linen-border py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="space-y-2 max-w-xl">
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-linen-ink tracking-tight">
+              Daftar Layanan &amp; Tarif
+            </h2>
+            <p class="text-sm sm:text-base text-linen-muted">
+              Pilih kategori di bawah untuk menyaring layanan. Tekan tombol tambah untuk langsung memasukkannya ke kalkulator estimasi.
+            </p>
+          </div>
+          <!-- Active Cart Counter shortcut -->
+          <a href="#estimasi" class="inline-flex items-center gap-2 text-sm font-medium text-linen-sage hover:text-linen-sage-hover transition-colors whitespace-nowrap">
+            <span>Lihat estimasi</span>
+            <span id="nav-cart-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs bg-linen-sage text-white rounded-sm">0</span>
+          </a>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex items-center gap-6 sm:gap-8 border-b border-linen-border overflow-x-auto pb-0 mb-2" role="tablist" aria-label="Kategori layanan laundry">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="tab-btn py-3 text-sm font-medium text-linen-ink whitespace-nowrap">
+            Semua
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="kiloan" class="tab-btn py-3 text-sm font-medium text-linen-muted hover:text-linen-ink whitespace-nowrap">
+            Kiloan
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="satuan" class="tab-btn py-3 text-sm font-medium text-linen-muted hover:text-linen-ink whitespace-nowrap">
+            Dry Cleaning &amp; Satuan
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="rumah" class="tab-btn py-3 text-sm font-medium text-linen-muted hover:text-linen-ink whitespace-nowrap">
+            Perlengkapan Rumah
+          </button>
+        </div>
+
+        <!-- Clean Table / List Header (Desktop) -->
+        <div class="hidden md:grid grid-cols-12 gap-4 py-3 text-xs font-medium text-linen-muted border-b border-linen-border">
+          <div class="col-span-5">Jenis Layanan</div>
+          <div class="col-span-2">Estimasi</div>
+          <div class="col-span-2 text-right">Tarif</div>
+          <div class="col-span-3 text-right">Tindakan</div>
+        </div>
+
+        <!-- Dynamic Service Rows Container -->
+        <div id="service-list" class="divide-y divide-linen-border">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <p class="mt-6 text-xs text-linen-muted leading-relaxed">
+          Catatan: Layanan kiloan dihitung minimal 3 kg per nota. Untuk pakaian dengan bahan sutra, wol, atau manik-manik halus disarankan memilih kategori Dry Cleaning &amp; Satuan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ANTAR-JEMPUT & AREA ==================== -->
+    <section id="antar-jemput" class="border-b border-linen-border py-16 sm:py-20 bg-linen-surface">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+          <!-- Left Column: Interactive Area Selection -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-2">
+              <h2 class="font-serif text-3xl sm:text-4xl font-normal text-linen-ink tracking-tight">
+                Antar-Jemput &amp; Area Layanan
+              </h2>
+              <p class="text-sm sm:text-base text-linen-muted">
+                Pilih wilayah tempat tinggal atau kantor Anda. Pilihan ini akan langsung terhubung ke formulir pemesanan di bawah.
+              </p>
+            </div>
+
+            <!-- Area Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="area-selector" role="radiogroup" aria-label="Pilih area layanan">
+              <button type="button" data-area="Bintaro Jaya" class="area-btn text-left p-4 rounded-md border border-linen-sage bg-linen-bg transition-colors">
+                <span class="block text-sm font-semibold text-linen-ink">Bintaro Jaya</span>
+                <span class="block text-xs text-linen-muted mt-1">Sektor 1–9, Graha Raya &amp; sekitar</span>
+              </button>
+              <button type="button" data-area="Ciputat" class="area-btn text-left p-4 rounded-md border border-linen-border bg-linen-bg/60 hover:border-linen-sage transition-colors">
+                <span class="block text-sm font-semibold text-linen-ink">Ciputat</span>
+                <span class="block text-xs text-linen-muted mt-1">Ciputat Timur, Rempoa &amp; Cirendeu</span>
+              </button>
+              <button type="button" data-area="Pamulang" class="area-btn text-left p-4 rounded-md border border-linen-border bg-linen-bg/60 hover:border-linen-sage transition-colors">
+                <span class="block text-sm font-semibold text-linen-ink">Pamulang</span>
+                <span class="block text-xs text-linen-muted mt-1">Pamulang Permai, Villa Dago &amp; sekitar</span>
+              </button>
+              <button type="button" data-area="BSD / Serpong" class="area-btn text-left p-4 rounded-md border border-linen-border bg-linen-bg/60 hover:border-linen-sage transition-colors">
+                <span class="block text-sm font-semibold text-linen-ink">BSD / Serpong</span>
+                <span class="block text-xs text-linen-muted mt-1">BSD City, Nusa Loka &amp; Ciater</span>
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-linen-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+              <span class="text-linen-muted">
+                Area terpilih: <strong id="selected-area-label" class="text-linen-ink font-medium">Bintaro Jaya</strong>
+              </span>
+              <span class="text-linen-sage font-medium">Gratis ongkir minimal 5 kg</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Courier Schedule & Outlet Info -->
+          <div class="lg:col-span-5 space-y-6 lg:border-l lg:border-linen-border lg:pl-10">
+            <div>
+              <h3 class="font-serif text-xl text-linen-ink mb-3">Jadwal Kurir Harian</h3>
+              <dl class="divide-y divide-linen-border text-sm border-t border-b border-linen-border">
+                <div class="py-3 flex items-center justify-between">
+                  <dt class="text-linen-ink font-medium">Sesi Pagi</dt>
+                  <dd class="text-linen-muted">08.00 – 11.00 WIB</dd>
+                </div>
+                <div class="py-3 flex items-center justify-between">
+                  <dt class="text-linen-ink font-medium">Sesi Siang</dt>
+                  <dd class="text-linen-muted">13.00 – 16.00 WIB</dd>
+                </div>
+                <div class="py-3 flex items-center justify-between">
+                  <dt class="text-linen-ink font-medium">Sesi Sore</dt>
+                  <dd class="text-linen-muted">16.30 – 19.30 WIB</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="space-y-1.5 text-sm">
+              <h3 class="font-serif text-xl text-linen-ink">Outlet Pusat</h3>
+              <p class="text-linen-muted leading-relaxed">
+                Jl. Maleo Raya No. 18, Bintaro Jaya Sektor 9, Pondok Aren, Tangerang Selatan.
+              </p>
+              <p class="text-xs text-linen-terracotta pt-1">
+                Pesanan di bawah 5 kg dikenakan biaya kurir flat Rp8.000 (pulang-pergi).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. STANDAR PERAWATAN BAHAN ==================== -->
+    <section id="standar" class="border-b border-linen-border py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <div class="lg:col-span-4 space-y-3">
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-linen-ink tracking-tight">
+              Standar Perawatan Bahan
+            </h2>
+            <p class="text-sm sm:text-base text-linen-muted leading-relaxed">
+              Setiap pakaian melewati pemeriksaan sederhana sebelum masuk ke proses cuci agar serat kain dan warnanya tetap awet.
+            </p>
+          </div>
+
+          <!-- Numbered Thin List (No heavy cards) -->
+          <div class="lg:col-span-8 divide-y divide-linen-border border-t border-b border-linen-border">
+            <div class="py-6 grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 font-serif text-xl text-linen-terracotta">01</span>
+              <div class="col-span-10 sm:col-span-11 space-y-1">
+                <h3 class="font-medium text-base text-linen-ink">Pemisahan warna &amp; jenis serat</h3>
+                <p class="text-sm text-linen-muted leading-relaxed">
+                  Pakaian putih, warna gelap, dan bahan bertekstur ringan selalu dipisahkan sebelum pencucian untuk mencegah risiko luntur atau gesekan berlebih.
+                </p>
+              </div>
+            </div>
+
+            <div class="py-6 grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 font-serif text-xl text-linen-terracotta">02</span>
+              <div class="col-span-10 sm:col-span-11 space-y-1">
+                <h3 class="font-medium text-base text-linen-ink">1 mesin untuk 1 pelanggan</h3>
+                <p class="text-sm text-linen-muted leading-relaxed">
+                  Cucian Anda tidak pernah digabung dengan nota pelanggan lain. Lebih higienis dan meminimalkan risiko pakaian tertukar.
+                </p>
+              </div>
+            </div>
+
+            <div class="py-6 grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 font-serif text-xl text-linen-terracotta">03</span>
+              <div class="col-span-10 sm:col-span-11 space-y-1">
+                <h3 class="font-medium text-base text-linen-ink">Deterjen lembut tanpa pemutih keras</h3>
+                <p class="text-sm text-linen-muted leading-relaxed">
+                  Menggunakan deterjen cair rendah residu yang aman untuk pakaian harian, baju anak, maupun kulit sensitif.
+                </p>
+              </div>
+            </div>
+
+            <div class="py-6 grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 font-serif text-xl text-linen-terracotta">04</span>
+              <div class="col-span-10 sm:col-span-11 space-y-1">
+                <h3 class="font-medium text-base text-linen-ink">Inspeksi noda sebelum dicuci</h3>
+                <p class="text-sm text-linen-muted leading-relaxed">
+                  Noda di area kerah, lengan, atau bekas makanan dicatat terlebih dahulu dan diberi perlakuan ringan sebelum masuk mesin.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ALUR PESANAN ==================== -->
+    <section id="alur" class="border-b border-linen-border py-16 sm:py-20 bg-linen-surface">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-xl space-y-2 mb-12">
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-linen-ink tracking-tight">
+            Alur Pesanan
+          </h2>
+          <p class="text-sm sm:text-base text-linen-muted">
+            Empat langkah sederhana dari penjadwalan hingga pakaian kembali rapi di rumah Anda.
+          </p>
+        </div>
+
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+          <li class="border-t border-linen-ink/25 pt-5 space-y-2">
+            <span class="text-xs font-medium text-linen-sage">Langkah 1</span>
+            <h3 class="font-serif text-xl text-linen-ink">Pilih layanan &amp; jadwal</h3>
+            <p class="text-sm text-linen-muted leading-relaxed">
+              Isi estimasi cucian, pilih area, dan tentukan sesi penjemputan kurir melalui formulir WhatsApp.
+            </p>
+          </li>
+          <li class="border-t border-linen-ink/25 pt-5 space-y-2">
+            <span class="text-xs font-medium text-linen-sage">Langkah 2</span>
+            <h3 class="font-serif text-xl text-linen-ink">Kurir jemput &amp; timbang</h3>
+            <p class="text-sm text-linen-muted leading-relaxed">
+              Kurir datang membawa timbangan digital dan mencatat jumlah pakaian serta catatan khusus secara langsung.
+            </p>
+          </li>
+          <li class="border-t border-linen-ink/25 pt-5 space-y-2">
+            <span class="text-xs font-medium text-linen-sage">Langkah 3</span>
+            <h3 class="font-serif text-xl text-linen-ink">Cuci, setrika &amp; cek akhir</h3>
+            <p class="text-sm text-linen-muted leading-relaxed">
+              Pakaian dicuci terpisah, dikeringkan, disetrika uap, lalu diperiksa kembali sebelum dikemas rapi.
+            </p>
+          </li>
+          <li class="border-t border-linen-ink/25 pt-5 space-y-2">
+            <span class="text-xs font-medium text-linen-sage">Langkah 4</span>
+            <h3 class="font-serif text-xl text-linen-ink">Antar kembali &amp; bayar</h3>
+            <p class="text-sm text-linen-muted leading-relaxed">
+              Pembayaran melalui tunai, transfer, atau QRIS saat cucian selesai dan tiba di alamat Anda.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 7. FORM ESTIMASI & GENERATOR WA ==================== -->
+    <section id="estimasi" class="border-b border-linen-border py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-xl space-y-2 mb-10">
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-linen-ink tracking-tight">
+            Estimasi Biaya &amp; Pesan WhatsApp
+          </h2>
+          <p class="text-sm sm:text-base text-linen-muted">
+            Atur jumlah berat atau item di bawah. Pesan pemesanan WhatsApp akan disusun otomatis sesuai pilihan Anda.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left: Order Items & Form Details -->
+          <div class="lg:col-span-7 space-y-8">
+            <!-- Selected Items List -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-linen-border pb-2.5">
+                <h3 class="text-sm font-semibold text-linen-ink">Rincian Item &amp; Berat</h3>
+                <button type="button" id="clear-cart-btn" class="text-xs text-linen-muted hover:text-linen-terracotta transition-colors">
+                  Kosongkan semua
+                </button>
+              </div>
+              <div id="cart-items" class="divide-y divide-linen-border text-sm">
+                <!-- Populated by JS -->
+              </div>
+              <p id="cart-empty-msg" class="py-6 text-sm text-linen-muted border-b border-linen-border">
+                Belum ada item yang dipilih. Silakan tekan tombol <strong>+ Tambah</strong> pada daftar layanan di atas.
+              </p>
+            </div>
+
+            <!-- Form Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-1.5">
+                <label for="order-area" class="block text-sm font-medium text-linen-ink">Area Penjemputan</label>
+                <select id="order-area" class="w-full px-3.5 py-2.5 text-sm bg-linen-bg border border-linen-border rounded-md text-linen-ink focus:border-linen-sage">
+                  <option value="Bintaro Jaya">Bintaro Jaya</option>
+                  <option value="Ciputat">Ciputat</option>
+                  <option value="Pamulang">Pamulang</option>
+                  <option value="BSD / Serpong">BSD / Serpong</option>
+                </select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="order-session" class="block text-sm font-medium text-linen-ink">Sesi Jemput Kurir</label>
+                <select id="order-session" class="w-full px-3.5 py-2.5 text-sm bg-linen-bg border border-linen-border rounded-md text-linen-ink focus:border-linen-sage">
+                  <option value="Pagi (08.00–11.00)">Pagi (08.00–11.00)</option>
+                  <option value="Siang (13.00–16.00)">Siang (13.00–16.00)</option>
+                  <option value="Sore (16.30–19.30)">Sore (16.30–19.30)</option>
+                </select>
+              </div>
+
+              <div class="space-y-1.5 sm:col-span-2">
+                <span class="block text-sm font-medium text-linen-ink">Pilihan Aroma</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="scent-selector" role="radiogroup" aria-label="Pilihan aroma laundry">
+                  <button type="button" data-scent="Original Bersih" class="scent-btn px-3 py-2.5 text-sm rounded-md border border-linen-sage bg-linen-surface font-medium text-linen-ink text-center transition-colors">
+                    Original Bersih
+                  </button>
+                  <button type="button" data-scent="Linen Lembut" class="scent-btn px-3 py-2.5 text-sm rounded-md border border-linen-border bg-linen-bg text-linen-muted hover:text-linen-ink text-center transition-colors">
+                    Linen Lembut
+                  </button>
+                  <button type="button" data-scent="Tanpa Parfum" class="scent-btn px-3 py-2.5 text-sm rounded-md border border-linen-border bg-linen-bg text-linen-muted hover:text-linen-ink text-center transition-colors">
+                    Tanpa Parfum
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 sm:col-span-2">
+                <label for="order-address" class="block text-sm font-medium text-linen-ink">Alamat Singkat &amp; Patokan</label>
+                <textarea id="order-address" rows="2" placeholder="Contoh: Jl. Bintaro Tengah No. 12, pagar kayu coklat (dekat taman)" class="w-full px-3.5 py-2.5 text-sm bg-linen-bg border border-linen-border rounded-md text-linen-ink placeholder:text-linen-muted/70 focus:border-linen-sage"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Summary & WhatsApp Output -->
+          <div class="lg:col-span-5 bg-linen-surface border border-linen-border rounded-lg p-6 sm:p-7 space-y-5">
+            <h3 class="font-serif text-xl text-linen-ink border-b border-linen-border pb-3">
+              Ringkasan Pesanan
+            </h3>
+
+            <dl class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between">
+                <dt class="text-linen-muted">Subtotal layanan</dt>
+                <dd id="summary-subtotal" class="font-medium text-linen-ink">Rp0</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-linen-muted">Biaya antar-jemput</dt>
+                <dd id="summary-shipping" class="font-medium text-linen-ink">Rp0</dd>
+              </div>
+              <div class="flex items-baseline justify-between pt-3 border-t border-linen-border">
+                <dt class="font-medium text-linen-ink">Total estimasi</dt>
+                <dd id="summary-total" class="font-serif text-2xl font-medium text-linen-sage">Rp0</dd>
+              </div>
+            </dl>
+
+            <p id="shipping-note" class="text-xs text-linen-muted">
+              Biaya akhir akan dikonfirmasi kembali saat penimbangan di lokasi.
+            </p>
+
+            <!-- WhatsApp Preview Box -->
+            <div class="space-y-2 pt-2">
+              <span class="block text-xs font-medium text-linen-muted">Pratinjau pesan WhatsApp</span>
+              <pre id="wa-preview" class="whitespace-pre-wrap font-sans text-xs text-linen-ink bg-linen-bg border border-linen-border rounded-md p-3.5 max-h-48 overflow-y-auto leading-relaxed"></pre>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-2.5 pt-1">
+              <a
+                id="wa-send-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-linen-sage text-white rounded-md hover:bg-linen-sage-hover transition-colors"
+              >
+                Kirim Pesanan via WhatsApp
+              </a>
+              <button
+                type="button"
+                id="copy-msg-btn"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium border border-linen-border bg-linen-bg text-linen-ink rounded-md hover:bg-linen-surface transition-colors"
+              >
+                Salin Pesan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FAQ ACCORDION ==================== -->
+    <section id="faq" class="border-b border-linen-border py-16 sm:py-20 bg-linen-surface">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8">
+        <div class="space-y-2 mb-10">
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-linen-ink tracking-tight">
+            Pertanyaan Umum
+          </h2>
+          <p class="text-sm sm:text-base text-linen-muted">
+            Beberapa hal yang sering ditanyakan sebelum menjadwalkan penjemputan.
+          </p>
+        </div>
+
+        <div class="divide-y divide-linen-border border-t border-b border-linen-border" id="faq-list">
+          <!-- FAQ 1 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-medium text-sm sm:text-base text-linen-ink">Berapa minimal pemesanan laundry kiloan?</span>
+              <span class="faq-icon text-linen-muted text-xl leading-none select-none" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner pb-5 text-sm text-linen-muted leading-relaxed">
+                Minimal pemesanan adalah 3 kg per nota. Jika berat cucian kurang dari 3 kg, perhitungan tetap mengikuti tarif minimal 3 kg. Untuk gratis ongkos antar-jemput area Tangerang Selatan, minimal order adalah 5 kg.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-medium text-sm sm:text-base text-linen-ink">Berapa lama proses pengerjaan cucian?</span>
+              <span class="faq-icon text-linen-muted text-xl leading-none select-none" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner pb-5 text-sm text-linen-muted leading-relaxed">
+                Layanan reguler selesai dalam 48 jam (2 hari kerja). Untuk kebutuhan mendesak, tersedia layanan Cuci Komplit Kilat dengan estimasi selesai 12 jam. Dry cleaning dan perlengkapan rumah besar membutuhkan waktu 2–4 hari kerja.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-medium text-sm sm:text-base text-linen-ink">Bagaimana penanganan noda membandel?</span>
+              <span class="faq-icon text-linen-muted text-xl leading-none select-none" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner pb-5 text-sm text-linen-muted leading-relaxed">
+                Tim kami akan memeriksa dan menandai noda terlebih dahulu sebelum pencucian untuk diberi perlakuan pembersih lembut. Namun, untuk noda tinta, minyak lama, atau luntur permanen, kami tidak menjamin dapat hilang 100% agar serat kain tetap aman.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-medium text-sm sm:text-base text-linen-ink">Apakah ada pakaian yang perlu dipisahkan sendiri?</span>
+              <span class="faq-icon text-linen-muted text-xl leading-none select-none" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner pb-5 text-sm text-linen-muted leading-relaxed">
+                Mohon beri tahu kurir atau beri catatan jika terdapat pakaian baru yang berpotensi luntur, berbahan sutra/wol, atau pakaian bernilai khusus. Item tersebut akan kami proses terpisah atau disarankan menggunakan layanan satuan.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-medium text-sm sm:text-base text-linen-ink">Metode pembayaran apa saja yang diterima?</span>
+              <span class="faq-icon text-linen-muted text-xl leading-none select-none" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner pb-5 text-sm text-linen-muted leading-relaxed">
+                Pembayaran dapat dilakukan saat cucian diantar kembali melalui uang tunai, QRIS, maupun transfer bank (BCA &amp; Mandiri). Nota digital akan dikirimkan melalui WhatsApp setelah penimbangan di outlet.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="bg-linen-bg py-12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-8 border-b border-linen-border">
+        <div class="space-y-2 max-w-sm">
+          <p class="font-serif text-2xl text-linen-ink">LipatRapi</p>
+          <p class="text-sm text-linen-muted leading-relaxed">
+            Jl. Maleo Raya No. 18, Bintaro Jaya Sektor 9, Pondok Aren, Tangerang Selatan 15229.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
+          <div class="space-y-1.5">
+            <p class="font-medium text-linen-ink">Jam Operasional</p>
+            <p class="text-linen-muted">Senin – Minggu</p>
+            <p class="text-linen-muted">07.00 – 21.00 WIB</p>
+          </div>
+          <div class="space-y-1.5">
+            <p class="font-medium text-linen-ink">Kontak WhatsApp</p>
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="text-linen-sage hover:underline block">
+              +62 812-3456-7890
+            </a>
+            <p class="text-linen-muted text-xs">Respon cepat pada jam operasional</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-linen-muted">
+        <p>© 2026 LipatRapi Tangerang Selatan.</p>
+        <p>Layanan laundry kiloan &amp; dry cleaning rumahan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (for Copy Action) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 bg-linen-ink text-linen-bg text-sm rounded-md border border-linen-ink/10 transition-opacity">
+    Pesan berhasil disalin ke clipboard.
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
